@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>داش بورد كامبين الشوبينج - Ananas Roastery</title>
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface-soft: #f0efe9;
+    --border: #e1e0d9;
+    --text-primary: #0b0b0b;
+    --text-secondary: #52514e;
+    --text-muted: #898781;
+    --danger: #d03b3b;
+    --danger-bg: #fcebeb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 2rem 1rem;
+  }
+  .wrap {
+    max-width: 880px;
+    margin: 0 auto;
+  }
+  header {
+    margin-bottom: 1.5rem;
+  }
+  header h1 {
+    font-size: 20px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  header p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin: 0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin-bottom: 1.75rem;
+  }
+  .kpi-card {
+    background: var(--surface-soft);
+    border-radius: 10px;
+    padding: 1rem 1.1rem;
+  }
+  .kpi-card .label {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    margin: 0 0 6px;
+  }
+  .kpi-card .value {
+    font-size: 24px;
+    font-weight: 600;
+    margin: 0;
+  }
+  .kpi-card .value.warn {
+    color: var(--danger);
+  }
+  .panel {
+    background: var(--surface);
+    border: 0.5px solid var(--border);
+    border-radius: 12px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+  }
+  .panel h2 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 14px;
+  }
+  .chart-box {
+    position: relative;
+    width: 100%;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin: 12px 0 0;
+    font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .legend span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .note {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    margin-top: 10px;
+    line-height: 1.6;
+  }
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  th, td {
+    text-align: right;
+    padding: 8px 6px;
+    border-bottom: 0.5px solid var(--border);
+    white-space: nowrap;
+  }
+  th {
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 12px;
+  }
+  tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>داش بورد كامبين الشوبينج - ACQ-Sales-Shopping</h1>
+    <p>حساب Ananas Roastery على Google Ads &mdash; بيانات آخر يومين (28-29 يونيو 2026)</p>
+  </header>
+
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <p class="label">الإنفاق</p>
+      <p class="value">99.9 ر.س</p>
+    </div>
+    <div class="kpi-card">
+      <p class="label">الظهور</p>
+      <p class="value">11,112</p>
+    </div>
+    <div class="kpi-card">
+      <p class="label">الكليكات</p>
+      <p class="value">61</p>
+    </div>
+    <div class="kpi-card">
+      <p class="label">CTR</p>
+      <p class="value warn">0.55%</p>
+    </div>
+    <div class="kpi-card">
+      <p class="label">التحويلات</p>
+      <p class="value warn">0</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>الإنفاق والظهور حسب الجهاز</h2>
+    <div class="chart-box" style="height:240px;">
+      <canvas id="deviceChart" role="img" aria-label="مقارنة الموبايل والديسكتوب والتابلت من حيث الظهور والكليكات والإنفاق. الموبايل 9712 ظهور و57 كليك و93.9 ريال، الديسكتوب 962 ظهور و4 كليكات و6 ريال، التابلت 438 ظهور بدون كليكات">
+        الموبايل: 9712 ظهور، 57 كليك، 93.9 ريال. ديسكتوب: 962 ظهور، 4 كليكات، 6 ريال. تابلت: 438 ظهور، 0 كليك.
+      </canvas>
+    </div>
+    <div class="legend">
+      <span><span class="dot" style="background:#2a78d6;"></span>الظهور</span>
+      <span><span class="dot" style="background:#1baf7a;"></span>الكليكات &times;100</span>
+      <span><span class="dot" style="background:#eda100;"></span>الإنفاق (ر.س) &times;10</span>
+    </div>
+    <p class="note">الموبايل يستحوذ على أغلب النشاط (~87% من الظهور و~93% من الكليكات)، بينما التابلت لم يحقق أي كليك رغم 438 ظهور.</p>
+  </div>
+
+  <div class="panel">
+    <h2>أفضل 8 منتجات حسب الكليكات</h2>
+    <div class="chart-box" style="height:340px;">
+      <canvas id="productChart" role="img" aria-label="ترتيب أفضل 8 منتجات حسب عدد الكليكات: بوكس الاثيوبيات 34، بوكس النقوة 5، جنى حراز 1 كيلو 4، البوكس الكلاسيكي 2، ملك كولومبيا 250 جرام 2، كوستاريكا سينامون تيرازو 250 جرام 2، مهيله 125 جرام 2، اثيوبيا شلشلي 1 كيلو 1">
+        بوكس الاثيوبيات 34، بوكس النقوة 5، جنى حراز 1كيلو 4، البوكس الكلاسيكي 2، ملك كولومبيا 250جم 2، كوستاريكا سينامون تيرازو 250جم 2، مهيله 125جم 2، اثيوبيا شلشلي 1كيلو 1.
+      </canvas>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>جدول كل المنتجات اللي حققت كليكات (17 منتج)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>المنتج</th><th>الظهور</th><th>الكليكات</th><th>الإنفاق (ر.س)</th><th>تكلفة الكليك</th></tr>
+        </thead>
+        <tbody id="productTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="note" style="text-align:center;">الكامبين بدأ بتاريخ 28 يونيو 2026، ولسه في مرحلة التعلّم (Learning Phase). مفيش تحويلات مسجّلة حتى الآن.</p>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+const muted = '#898781';
+const grid = isDark ? '#2c2c2a' : '#e1e0d9';
+
+new Chart(document.getElementById('deviceChart'), {
+  type: 'bar',
+  data: {
+    labels: ['موبايل', 'ديسكتوب', 'تابلت'],
+    datasets: [
+      { label: 'الظهور', data: [9712, 962, 438], backgroundColor: '#2a78d6', borderRadius: 4 },
+      { label: 'الكليكات ×100', data: [5700, 400, 0], backgroundColor: '#1baf7a', borderRadius: 4 },
+      { label: 'الإنفاق ×10', data: [939, 60, 0], backgroundColor: '#eda100', borderRadius: 4 }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      y: { grid: { color: grid }, ticks: { color: muted } },
+      x: { grid: { display: false }, ticks: { color: muted } }
+    }
+  }
+});
+
+new Chart(document.getElementById('productChart'), {
+  type: 'bar',
+  data: {
+    labels: ['بوكس الاثيوبيات', 'بوكس النقوة', 'جنى حراز 1كيلو', 'البوكس الكلاسيكي', 'ملك كولومبيا 250جم', 'كوستاريكا سينامون 250جم', 'مهيله 125جم', 'اثيوبيا شلشلي 1كيلو'],
+    datasets: [{ label: 'الكليكات', data: [34, 5, 4, 2, 2, 2, 2, 1], backgroundColor: '#4a3aa7', borderRadius: 4 }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false } },
+    scales: {
+      x: { grid: { color: grid }, ticks: { color: muted } },
+      y: { grid: { display: false }, ticks: { color: '#52514e', font: { size: 11 } } }
+    }
+  }
+});
+
+const products = [
+  ['بوكس الاثيوبيات', 5787, 34, 63.11, 1.86],
+  ['بوكس النقوة (على مزاجك)', 1030, 5, 5.00, 1.00],
+  ['جنى حراز 1KG', 315, 4, 2.06, 0.52],
+  ['البوكس الكلاسيكي', 409, 2, 3.18, 1.59],
+  ['ملك كولومبيا 250G', 358, 2, 5.02, 2.51],
+  ['كوستاريكا سينامون تيرازو 250G', 36, 2, 3.06, 1.53],
+  ['مهيله 125G', 13, 2, 1.78, 0.89],
+  ['اثيوبيا شلشلي 1KG', 414, 1, 0.57, 0.57],
+  ['اثيوبيا يرقاتشيف بيلويا 250g', 157, 1, 1.79, 1.79],
+  ['أكواب ورقية 25 كوب (نمط أكواب)', 131, 1, 1.79, 1.79],
+  ['ماركوس البرازيل 1KG', 65, 1, 0.56, 0.56],
+  ['كولومبيا بانتيرا فيورته 1KG', 64, 1, 3.67, 3.67],
+  ['ايزابيلا كوستاريكا 250G', 47, 1, 3.86, 3.86],
+  ['سلاف 125G', 44, 1, 2.97, 2.97],
+  ['باشن فايب 125G', 41, 1, 1.11, 1.11],
+  ['لولي بوب 125G', 31, 1, 0.05, 0.05],
+  ['سوار أناناس', 25, 1, 0.32, 0.32]
+];
+
+const tbody = document.getElementById('productTableBody');
+products.forEach(p => {
+  const tr = document.createElement('tr');
+  tr.innerHTML = `<td>${p[0]}</td><td>${p[1].toLocaleString()}</td><td>${p[2]}</td><td>${p[3].toFixed(2)}</td><td>${p[4].toFixed(2)}</td>`;
+  tbody.appendChild(tr);
+});
+</script>
+</body>
+</html>
